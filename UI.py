@@ -1,5 +1,5 @@
-import pygame
 import sys
+import pygame
 
 from settings import *
 from buttonClass import *
@@ -27,6 +27,7 @@ class App:
     def run(self):
         while self.running:
             if self.state == "playing":
+                print("reached breakpoint 1")
                 self.playing_events()
                 self.playing_update()
                 self.playing_draw()
@@ -73,7 +74,11 @@ class App:
                 self.checkAllCells()
                 # print(self.incorrectCells)
                 if len(self.incorrectCells) == 0:
-                    print("Congratulations!")
+                   print("Congratulations!")
+                   self.resetBoard()
+                   self.running = True
+                   self.state = "playing"
+
 
     def playing_draw(self):
         self.window.fill(PINK)
@@ -234,3 +239,21 @@ class App:
             return True
         except:
             return False
+        
+    def resetBoard(self, new_board=None):
+    # if no new board provided, reload the finished_board from settings
+     self.grid = game_board2 if game_board2 else finished_board
+     self.selected = None
+     self.mouse_pos = None
+     self.incorrectCells = []
+     self.lockedCells = []
+     self.cellChanged = False
+     self.running = True
+     self.state = "playing"
+
+    # Recalculate locked cells
+     for yidx, row in enumerate(self.grid):
+        for xidx, num in enumerate(row):
+            if num != 0:
+                self.lockedCells.append([xidx, yidx])
+
